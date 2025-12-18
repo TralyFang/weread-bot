@@ -7,6 +7,8 @@ import random
 import hashlib
 import logging
 import urllib.parse
+import asyncio
+from datetime import datetime
 from typing import Optional, Dict, Any, Tuple
 from pathlib import Path
 
@@ -320,6 +322,7 @@ class WeReadSessionManager:
         try:
             while self.session_stats.actual_duration_seconds < target_seconds:
                 # 检查是否收到关闭信号
+                from weread_bot.app.application import WeReadApplication
                 if WeReadApplication._shutdown_requested:
                     logging.info("📡 收到关闭信号，结束阅读会话")
                     break
